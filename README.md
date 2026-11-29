@@ -32,7 +32,9 @@ Rustup's bundled `rust-lld`.
 1. Select **Use this template** on GitHub and clone your new repository, or
    clone this repository directly.
 2. Set the package name in `Cargo.toml` and the matching `hello::` crate path in
-   `src/main.rs`, then run `cargo generate-lockfile`.
+   `src/main.rs`, then run `cargo generate-lockfile`. Set your package identifier
+   and version in `[package.metadata.xila]`. If you rename the binary, update
+   `artifact`, `entrypoint` and the command path in `shortcut.json`.
 3. Edit `src/lib.rs` to implement your application: its `run` backs both native
    modes. `src/main.rs` only carries the guest entry shim, allocator and panic
    handler.
@@ -40,7 +42,31 @@ Rustup's bundled `rust-lld`.
    your project's own material. Update the copyright holder in `LICENSE` for
    your own work and retain the template's MIT notice as required.
 
-## Build and check
+## Build a package
+
+Install the package builder on the host with a stable Rust toolchain.
+
+```sh
+cargo +1.97.0 install --locked --git https://github.com/xila-project/package_manager xila-package-builder
+```
+
+From the project directory, run the following command.
+
+```sh
+xila-package build .
+```
+
+The builder uses the guest Cargo feature and the linker configuration in
+`.cargo/guest.toml`. The result is `target/example.xila.native-rust-app-0.1.0.xpk`
+for Linux x86-64. Use `--target` to select another target from the table below
+and `--output` to give each target a distinct archive path.
+
+Copy the package to a compatible Xila device. For an unsigned local build,
+run `package install <archive> --allow-untrusted` in Xila's shell. To sign the
+package, pass `--signing-key <seed>` on the host and install it with
+`package install <archive> --public-key <public-key>` on the device.
+
+## Build and check an executable
 
 Review the mise configuration before trusting it.
 

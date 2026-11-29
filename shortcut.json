@@ -1,0 +1,9 @@
+{
+  "$schema": "https://raw.githubusercontent.com/xila-project/applications/main/schemas/shell-shortcut.schema.json",
+  "name": "Xila Rust App",
+  "command": "@bundle/executables/hello",
+  "arguments": [],
+  "terminal": true,
+  "icon_string": "R",
+  "icon_color": [130, 67, 43]
+}

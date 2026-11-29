@@ -7,6 +7,21 @@ description = "A starter Rust native application for Xila."
 license = "MIT"
 publish = false
 
+[package.metadata.xila]
+name = "example.xila.native-rust-app"
+version = "0.1.0"
+target = "x86_64-unknown-linux-gnu"
+xila_version = "0.1"
+artifact = "target/{target}/release/hello"
+features = ["guest"]
+cargo_configuration = ".cargo/guest.toml"
+
+[package.metadata.xila.application]
+entrypoint = "executables/hello"
+display_name = "Xila Rust App"
+icon = ""
+show_in_launcher = true
+
 [features]
 # Loadable static-PIE ELF for the native loader. Mutually exclusive with `linked`:
 # `xila-sys` rejects enabling its `link` and `linked` features together.
