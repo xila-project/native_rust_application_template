@@ -61,10 +61,16 @@ The builder uses the guest Cargo feature and the linker configuration in
 for Linux x86-64. Use `--target` to select another target from the table below
 and `--output` to give each target a distinct archive path.
 
-Copy the package to a compatible Xila device. For an unsigned local build,
-run `package install <archive> --allow-untrusted` in Xila's shell. To sign the
-package, pass `--signing-key <seed>` on the host and install it with
-`package install <archive> --public-key <public-key>` on the device.
+To check the archive signature on the host, build with a signing seed and
+verify the result with the corresponding public key.
+
+```sh
+xila-package build . --signing-key <seed> --output signed.xpk
+xila-package verify signed.xpk <public-key>
+```
+
+[Applications issue #283](https://github.com/xila-project/applications/issues/283)
+tracks support for native archives in the on-device installer.
 
 ## Build and check an executable
 
