@@ -47,7 +47,7 @@ Rustup's bundled `rust-lld`.
 Install the package builder on the host with a stable Rust toolchain.
 
 ```sh
-cargo +1.97.0 install --locked --git https://github.com/xila-project/package_manager xila-package-builder
+cargo +1.100.0 install --locked --git https://github.com/xila-project/package_manager xila-package-builder
 ```
 
 From the project directory, run the following command.
@@ -192,7 +192,7 @@ and install the Rust version from Core's `mise.toml` with Rustup.
 
 ```sh
 XILA_TEMPLATE_ELF=/absolute/path/to/this/template/target/x86_64-unknown-linux-gnu/release/hello \
-  cargo +1.97.0 test --locked -p xila-executable --features native-dev --test sdk -- runs_native_rust_template --exact
+  cargo +1.100.0 test --locked -p xila-executable --features native-dev --test sdk -- runs_native_rust_template --exact
 ```
 
 ## Update the SDK pin
