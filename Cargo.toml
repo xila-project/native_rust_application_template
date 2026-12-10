@@ -22,6 +22,10 @@ display_name = "Xila Rust App"
 icon = ""
 show_in_launcher = true
 
+# Fail every build on a dependency that no target uses (xila-project/workspace#60).
+[lints.cargo]
+unused_dependencies = "deny"
+
 [features]
 # Loadable static-PIE ELF for the native loader. Mutually exclusive with `linked`:
 # `xila-sys` rejects enabling its `link` and `linked` features together.
