@@ -12,7 +12,7 @@ dependencies = [
 [[package]]
 name = "xila-sys"
 version = "0.1.0"
-source = "git+https://github.com/xila-project/core?rev=ac18ac3401b55289da50204ac297c7178b194695#ac18ac3401b55289da50204ac297c7178b194695"
+source = "git+https://github.com/xila-project/core?rev=168409e979ca22d30910938bbe4523621c9624e2#168409e979ca22d30910938bbe4523621c9624e2"
 dependencies = [
  "xila-version",
 ]
@@ -20,4 +20,4 @@ dependencies = [
 [[package]]
 name = "xila-version"
 version = "0.1.0"
-source = "git+https://github.com/xila-project/core?rev=ac18ac3401b55289da50204ac297c7178b194695#ac18ac3401b55289da50204ac297c7178b194695"
+source = "git+https://github.com/xila-project/core?rev=168409e979ca22d30910938bbe4523621c9624e2#168409e979ca22d30910938bbe4523621c9624e2"

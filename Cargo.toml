@@ -34,7 +34,7 @@ guest = ["dep:xila-sys", "xila-sys/link"]
 linked = ["dep:xila-sys", "xila-sys/linked"]
 
 [dependencies]
-xila-sys = { git = "https://github.com/xila-project/core", rev = "ac18ac3401b55289da50204ac297c7178b194695", optional = true }
+xila-sys = { git = "https://github.com/xila-project/core", rev = "168409e979ca22d30910938bbe4523621c9624e2", optional = true }
 
 [profile.dev]
 panic = "abort"
