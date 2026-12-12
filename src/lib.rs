@@ -11,7 +11,7 @@
 #[cfg(any(feature = "guest", feature = "linked"))]
 mod app {
     use core::slice;
-    use xila_sys::{File, Status, XilaApi, XilaStartup, runtime};
+    use xila_sys::{File, Status, XilaStartup, XilaSystemTable, runtime};
 
     /// The application body, shared by the loadable (`guest`) and statically linked
     /// (`linked`) entries.
@@ -21,7 +21,7 @@ mod app {
     /// entry shim emitted by `xila_sys::entry!` does: a validated startup record whose
     /// borrowed streams live until the entry returns.
     pub unsafe fn run(startup: *const XilaStartup) -> i32 {
-        let api = runtime::api().expect("entry initialized the Xila API");
+        let system_table = runtime::system_table().expect("entry initialized the system table");
         // SAFETY: The startup record and its borrowed streams live until entry returns.
         // A stream pointer may be null. The host then rejects it with an error status
         // and `write_all` returns false, so the app exits with status 2.
@@ -29,7 +29,7 @@ mod app {
         let stdout = |bytes| {
             // SAFETY: stdout is borrowed from this launch and is never closed here. It
             // may be null, which the host rejects, making `write_all` return false.
-            unsafe { write_all(api, startup.standard_output, bytes) }
+            unsafe { write_all(system_table, startup.standard_output, bytes) }
         };
         if !stdout(b"Hello from Rust on Xila!\n") {
             return 2;
@@ -62,7 +62,7 @@ mod app {
             // may be null, which the host rejects, making `write_all` return false.
             if unsafe {
                 write_all(
-                    api,
+                    system_table,
                     startup.standard_error,
                     b"Requested failure (--fail).\n",
                 )
@@ -78,13 +78,17 @@ mod app {
     ///
     /// The stream must be a writable capability borrowed from this launch, or null: the
     /// host rejects a null stream with an error status, and this returns false.
-    unsafe fn write_all(api: &XilaApi, stream: *mut File, mut bytes: &[u8]) -> bool {
+    unsafe fn write_all(
+        system_table: &XilaSystemTable,
+        stream: *mut File,
+        mut bytes: &[u8],
+    ) -> bool {
         while !bytes.is_empty() {
             let mut written = 0;
             // SAFETY: The stream is live or null (the host rejects null), bytes is readable,
             // and written is an out parameter.
             let status = unsafe {
-                (api.file_write)(stream, bytes.as_ptr().cast(), bytes.len(), &mut written)
+                (system_table.file_write)(stream, bytes.as_ptr().cast(), bytes.len(), &mut written)
             };
             if status != Status::Ok || written == 0 || written > bytes.len() {
                 return false;
