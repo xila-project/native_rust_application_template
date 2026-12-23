@@ -20,8 +20,9 @@ library whose entry mounts directly into Xila firmware. See
 
 ## Requirements
 
-Use an x86-64 Linux host with Git, [Rustup](https://rustup.rs/),
-[mise](https://mise.jdx.dev/) and Python 3 available to uv. Rustup selects the
+Use an x86-64 Linux host with Git, [Rustup](https://rustup.rs/) and
+[mise](https://mise.jdx.dev/). The ELF checker needs Python 3.11 or later: uv,
+which mise installs, finds it or downloads it. Rustup selects the
 pinned nightly and installs `rust-src`, the target libraries and the lint tools
 from `rust-toolchain.toml`. The first build needs network access to fetch the
 toolchain, the pinned Core revision and Cargo dependencies. The guest build uses
@@ -125,8 +126,9 @@ separate with `cargo test --locked` and `cargo clippy --locked --all-targets`,
 which use the normal host sysroot without the guest feature. The ELF checker
 finds Core through locked Cargo metadata, so it checks against the same ABI
 revision used for the build. That needs `xila-sys` from a Git checkout of Core
-(a `git` dependency, or a `[patch]` entry pointing at a Core clone); a path or
-vendored copy has no checker next to it and `mise run check` reports that. The
+(a `git` dependency, or a `path` dependency or `[patch]` entry that points into
+a Core clone). A path outside a Core checkout, or a vendored copy, has no checker,
+and `mise run check` reports that. The
 checker also fails when the `rust-toolchain.toml` channel differs from the
 `nightly_version` of Core at the pinned revision.
 
@@ -199,8 +201,9 @@ async fn runs_native_rust_template() {
 ```
 
 From that Core checkout, set the ELF path and run the focused test with Core's
-host prerequisites. Use Core's `ci:packages-host` mise task on Debian or Ubuntu,
-and install the Rust version from Core's `mise.toml` with Rustup.
+host prerequisites. On Debian or Ubuntu, install the host packages with
+`mise -E ci run ci:packages-host`. Install the Rust version from Core's
+`mise.toml` with Rustup.
 
 ```sh
 XILA_TEMPLATE_ELF=/absolute/path/to/this/template/target/x86_64-unknown-linux-gnu/release/hello \

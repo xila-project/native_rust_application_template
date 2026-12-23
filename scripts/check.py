@@ -29,17 +29,24 @@ def find_core(sdk_dir):
         sys.exit(
             f"Cannot find Core's {CHECKER} next to {SDK_PACKAGE} in {sdk_dir}.\n"
             f"This check needs {SDK_PACKAGE} from a Git checkout of Core, which is what a "
-            "`git` dependency or a `[patch]` entry that points at a Core clone provides. "
-            "A path or vendored copy does not carry the checker: run it from a Core "
-            "checkout at the pinned revision instead."
+            "`git` dependency provides, and also a `path` dependency or a `[patch]` entry "
+            "that points into a Core clone. A path outside a Core checkout, or a vendored "
+            "copy, does not have the checker."
         )
     return core
 
 
-def check_toolchain(core):
+def check_toolchain(core, workspace):
     """The application must build with the nightly that Core builds its SDK with."""
-    expected = tomllib.loads((core / "mise.toml").read_text())["vars"]["nightly_version"]
-    channel = tomllib.loads(Path("rust-toolchain.toml").read_text())["toolchain"]["channel"]
+    manifest = core / "mise.toml"
+    expected = tomllib.loads(manifest.read_text()).get("vars", {}).get("nightly_version")
+    if expected is None:
+        sys.exit(
+            f"{manifest} has no `[vars] nightly_version`. Pin {SDK_PACKAGE} to a Core "
+            "revision that has it."
+        )
+    toolchain = (workspace / "rust-toolchain.toml").read_text()
+    channel = tomllib.loads(toolchain)["toolchain"]["channel"]
     if channel != expected:
         sys.exit(
             f"rust-toolchain.toml uses {channel}, but Core at the pinned {SDK_PACKAGE} "
@@ -48,6 +55,8 @@ def check_toolchain(core):
 
 
 def main():
+    if len(sys.argv) != 2:
+        sys.exit(f"Usage: check.py <target>. Supported targets: {', '.join(TARGET_OPTIONS)}.")
     target = sys.argv[1]
     if target not in TARGET_OPTIONS:
         sys.exit(f"Unsupported Xila target: {target}")
@@ -68,7 +77,7 @@ def main():
         sys.exit(f"{packages[root]['name']} does not depend on {SDK_PACKAGE} with the guest feature.")
     sdk_dir = Path(packages[sdk_id]["manifest_path"]).parent
     core = find_core(sdk_dir)
-    check_toolchain(core)
+    check_toolchain(core, Path(metadata["workspace_root"]))
 
     binary = next(item["name"] for item in packages[root]["targets"] if "bin" in item["kind"])
     image = Path(metadata["target_directory"]) / target / "release" / binary

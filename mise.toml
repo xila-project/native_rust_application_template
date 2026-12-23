@@ -12,7 +12,7 @@ run = 'cargo xila-build --locked --release --target "${XILA_SDK_TARGET:-{{ vars.
 [tasks.check]
 description = "Check the built ELF against the pinned Core loader contract"
 tools.uv = "{{ vars.uv_version }}"
-run = 'uv run --no-project python scripts/check.py "${XILA_SDK_TARGET:-{{ vars.host_target }}}"'
+run = 'uv run --no-project --python ">=3.11" python scripts/check.py "${XILA_SDK_TARGET:-{{ vars.host_target }}}"'
 
 [tasks."ci:clippy-guest"]
 description = "Lint the native application for XILA_SDK_TARGET"
@@ -27,8 +27,10 @@ run = [
 
 [tasks."ci:quality-extra"]
 description = "Check that host tests, Clippy and the linked library work without the guest sysroot"
+tools.uv = "{{ vars.uv_version }}"
 run = [
   "cargo test --locked",
+  "uv run --no-project --python '>=3.11' python -m unittest discover -s scripts",
   "cargo clippy --locked --all-targets -- -D warnings",
   "mise run check:linked",
 ]
