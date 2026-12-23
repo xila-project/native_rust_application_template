@@ -1,2 +1,3 @@
 /target/
 /.mise/
+__pycache__/

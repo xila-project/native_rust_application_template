@@ -14,8 +14,9 @@ mod guest {
     #[global_allocator]
     static HEAP: runtime::ProcessAllocator = runtime::ProcessAllocator;
 
-    // Prints `panicked` to stderr and exits the process with status 134. The host then
-    // reclaims the heap and the image. Destructors do not run (`panic = "abort"`).
+    // Prints `panicked` to stderr, when the host gave one, and exits the process with
+    // status 134. The host then reclaims the heap and the image. Destructors do not run
+    // (`panic = "abort"`). Without a startup record or `process_exit`, the program traps.
     #[panic_handler]
     fn panic(_: &PanicInfo<'_>) -> ! {
         runtime::panic_abort()
