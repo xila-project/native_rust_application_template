@@ -15,12 +15,7 @@ xila_version = "0.1"
 artifact = "target/{target}/release/hello"
 features = ["guest"]
 cargo_configuration = ".cargo/guest.toml"
-
-[package.metadata.xila.application]
-entrypoint = "executables/hello"
-display_name = "Xila Rust App"
-icon = ""
-show_in_launcher = true
+shortcuts = ["shortcuts/main.json"]
 
 # Fail every build on a dependency that no target uses (xila-project/workspace#60).
 [lints.cargo]

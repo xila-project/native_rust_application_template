@@ -34,7 +34,7 @@ Rustup's bundled `rust-lld`.
 2. Set the package name in `Cargo.toml` and the matching `hello::` crate path in
    `src/main.rs`, then run `cargo generate-lockfile`. Set your package identifier
    and version in `[package.metadata.xila]`. If you rename the binary, update
-   `artifact`, `entrypoint` and the command path in `shortcut.json`.
+   `artifact` and the command path in `shortcuts/main.json`.
 3. Edit `src/lib.rs` to implement your application: its `run` backs both native
    modes. `src/main.rs` only carries the guest entry shim, allocator and panic
    handler.
